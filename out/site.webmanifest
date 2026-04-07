@@ -1,0 +1,16 @@
+{
+  "name": "AI Terminal",
+  "short_name": "AI Terminal",
+  "description": "Tu Mac en tu bolsillo. Terminal SSH para iPhone.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A0A0A",
+  "theme_color": "#0A0A0A",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --terminal-green: #33FF33;
+  --terminal-amber: #FFB000;
+  --terminal-bg: #0A0A0A;
+  --terminal-surface: #111111;
+  --terminal-card: #161616;
+  --terminal-border: #222222;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background-color: #0A0A0A;
+  color: #e0e0e0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Display",
+    "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Terminal cursor blink */
+.cursor-blink::after {
+  content: "█";
+  color: #33FF33;
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0A0A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #33FF33;
+  border-radius: 3px;
+  opacity: 0.5;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #33FF33;
+}
+
+/* Selection */
+::selection {
+  background: rgba(51, 255, 51, 0.3);
+  color: #33FF33;
+}
+
+/* Grid bg */
+.grid-bg {
+  background-image: linear-gradient(rgba(51,255,51,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(51,255,51,0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* Glow text */
+.glow-green {
+  text-shadow: 0 0 10px rgba(51, 255, 51, 0.8), 0 0 20px rgba(51, 255, 51, 0.4);
+}
+
+.glow-amber {
+  text-shadow: 0 0 10px rgba(255, 176, 0, 0.8), 0 0 20px rgba(255, 176, 0, 0.4);
+}
+
+/* Terminal line animation */
+@keyframes typeIn {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+.terminal-line {
+  overflow: hidden;
+  white-space: nowrap;
+  animation: typeIn 0.8s ease-out forwards;
+}
+
+/* Scanline effect */
+.scanlines::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.1) 2px,
+    rgba(0, 0, 0, 0.1) 4px
+  );
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* Glitch effect */
+@keyframes glitch {
+  0%, 90%, 100% { transform: translate(0); }
+  92% { transform: translate(-2px, 1px); }
+  94% { transform: translate(2px, -1px); }
+  96% { transform: translate(-1px, 2px); }
+  98% { transform: translate(1px, -2px); }
+}
+
+.glitch:hover {
+  animation: glitch 0.3s ease-in-out;
+}
+
+/* Card hover glow */
+.card-hover {
+  transition: all 0.3s ease;
+  border: 1px solid #222222;
+}
+
+.card-hover:hover {
+  border-color: rgba(51, 255, 51, 0.3);
+  box-shadow: 0 0 30px rgba(51, 255, 51, 0.1), inset 0 0 30px rgba(51, 255, 51, 0.02);
+  transform: translateY(-2px);
+}
+
+/* Noise texture overlay */
+.noise::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.02'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.03;
+}
+
+/* Green button */
+.btn-terminal {
+  background: #33FF33;
+  color: #0A0A0A;
+  font-weight: 700;
+  font-family: "SF Mono", ui-monospace, monospace;
+  padding: 14px 32px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  box-shadow: 0 0 20px rgba(51, 255, 51, 0.3);
+  letter-spacing: 0.05em;
+}
+
+.btn-terminal:hover {
+  background: #66FF66;
+  box-shadow: 0 0 40px rgba(51, 255, 51, 0.5), 0 0 80px rgba(51, 255, 51, 0.2);
+  transform: translateY(-1px);
+}
+
+/* Amber button variant */
+.btn-amber {
+  background: transparent;
+  color: #FFB000;
+  border: 1px solid #FFB000;
+  font-weight: 600;
+  font-family: "SF Mono", ui-monospace, monospace;
+  padding: 13px 31px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.btn-amber:hover {
+  background: rgba(255, 176, 0, 0.1);
+  box-shadow: 0 0 20px rgba(255, 176, 0, 0.3);
+}
